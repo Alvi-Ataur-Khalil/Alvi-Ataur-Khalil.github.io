@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alvi-ataur-khalil.github.io/sitemap.xml
