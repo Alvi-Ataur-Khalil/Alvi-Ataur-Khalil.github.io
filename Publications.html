@@ -60,7 +60,7 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      /* Global counter for conference papers — continues across the 3 conf groups */
+      /* Global counter for conference papers: continues across the 3 conf groups */
       counter-reset: conf;
     }
     img, svg { display: block; max-width: 100%; height: auto; }
@@ -144,7 +144,106 @@
       font-style: italic;
     }
 
-    /* Publication list — shared base */
+    /* ===== Grants: card layout ===== */
+    .grant-group-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin: 1.6rem 0 0.8rem;
+    }
+    .grant-group-title:first-of-type { margin-top: 0.25rem; }
+    .grant-card {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 1.15rem;
+      align-items: start;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.8rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .grant-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.09);
+    }
+    .grant-card__rail { border-right: 2px solid var(--accent-siu); padding-right: 0.9rem; }
+    .grant-card__amount {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--accent-siu);
+      margin: 0 0 0.25rem;
+      line-height: 1.2;
+    }
+    .grant-card__unit {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--brand-mute);
+      margin-top: 0.1rem;
+    }
+    .grant-card__fact {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: var(--brand-mute);
+      margin: 0 0 0.2rem;
+      white-space: nowrap;
+    }
+    .grant-card__fact:last-child { margin-bottom: 0; }
+    .grant-card__titlerow {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.2rem;
+    }
+    .grant-card__name {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--heading);
+      margin: 0;
+    }
+    .grant-card__role {
+      flex: none;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #fff;
+      background: var(--accent-titan);
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .grant-card__funder {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--brand-mute);
+      margin: 0 0 0.45rem;
+    }
+    .grant-card__desc {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      line-height: 1.62;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .grant-card a {
+      color: var(--accent-link);
+      text-decoration: none;
+      border-bottom: 1px dotted currentColor;
+    }
+    .grant-card a:hover { border-bottom-style: solid; }
+
+    /* Publication list: shared base */
     .pub-list {
       list-style: none;
       padding: 0;
@@ -177,16 +276,13 @@
       min-width: 2.8rem;
       text-align: center;
     }
-    /* Grant counter */
-    .grant-list li { counter-increment: pub; }
-    .grant-list li::before { content: "G" counter(pub); }
     /* Journal counter */
     .journal-list li { counter-increment: pub; }
     .journal-list li::before { content: "J" counter(pub); }
     /* Patent counter (own numbering) */
     .patent-list li { counter-increment: pub; }
     .patent-list li::before { content: "P" counter(pub); }
-    /* Conference counter — shared across sub-groups */
+    /* Conference counter: shared across sub-groups */
     .conf-list li { counter-increment: conf; }
     .conf-list li::before { content: "C" counter(conf); }
     /* Poster counter */
@@ -346,6 +442,14 @@
       main { padding: 1rem; }
       .pub-section { font-size: 1.25rem; }
       .pub-list li { padding-left: 2.5rem; font-size: 0.95rem; }
+      .grant-card { grid-template-columns: 1fr; gap: 0.7rem; padding: 0.95rem 1rem; }
+      .grant-card__rail {
+        border-right: none;
+        border-left: 3px solid var(--accent-siu);
+        padding-right: 0;
+        padding-left: 0.75rem;
+      }
+      .grant-card__titlerow { flex-wrap: wrap; }
       .pub-list li::before { min-width: 2.2rem; font-size: 0.8rem; }
     }
   </style>
@@ -384,43 +488,94 @@
   <!-- <hr class="divider"> -->
     <!-- ============ Grants ============ -->
   <h2 class="pub-section">Grants</h2>
-  <ol class="pub-list grant-list">
-    <li>
-      <b>NSF I-Corps: Automated AI Reliability Evaluation Tool</b>
-      (Award <a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2637735" target="_blank" rel="noopener">#2637735</a>).
-      Received an award from NSF for developing and analyzing the potential of an Automated AI
-      Reliability Evaluation Tool.
-      Amount: <b>$50,000</b>. Role: <b>Principal Investigator (PI)</b>. Duration: Sep 2026 – Aug 2027.
-    </li>
-    
-    <li>
-      <b>IEEE CS Emerging Tech Grant: An Agentic-AI Open Red-team & Assurance Community Lab</b>
-      (Award <a href="https://www.computer.org/press-room/2027-emerging-tech-grant-recipients" target="_blank" rel="noopener">#2026-CS-AGORA</a>).
-      Received a grant from the IEEE Computer Society to run a hands-on community lab on the
-      security of autonomous AI agents.
-      Amount: <b>$25,000</b>. Role: <b>Principal Investigator (PI)</b>. Duration: Aug 2026 – Dec 2027.
-    </li>
 
-    <li>
-      <b>Illinois Soybean Center: Reliable AI-Guided Design of Water-Resistant, Biodegradable Packaging Films from
-      Soybean Hull Waste</b>. Received Seed Grant from the Illinois Soybean Center, Research Grant
-      Program (2026).
-      Amount: <b>$15,000</b>. Role: <b>Principal Investigator (PI)</b>. Duration: Jan 2027 – Dec 2027.
-    </li>
-    
-    <li>
-      <b>NSF NAIRR Pilot Resource Grant</b>
-      (Award <a href="https://nairrpilot.org/projects/awarded?_requestNumber=NAIRR260054" target="_blank" rel="noopener">#NAIRR260054</a>).
-      Awarded a computing resource grant on NCSA Delta Super Computer from NSF NAIRR Pilot to support research on trustworthy AI systems.
-      Amount: <b>10,000 GPU-hours on Super Computer</b>. Role: <b>Principal Investigator (PI)</b>. Duration: May 2026 – May 2027.
-    </li>
-    <li>
-      <b>IFLIP2 Fellowship: Innovative Flipped Learning Instructional Project</b>, NSF IUSE Program
-      (Award <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2439762" target="_blank" rel="noopener">#2439762</a>).
-      Selected as a fellow in a three-year, multi-institutional STEM education reform cohort.
-      Amount: <b>$5,400</b>. Role: <b>Fellow</b>. Duration: Sep 2025 – Aug 2028.
-    </li>
-  </ol>
+  <h3 class="grant-group-title">Research Grants and Fellowships</h3>
+
+  <article class="grant-card">
+    <div class="grant-card__rail">
+      <p class="grant-card__amount">$15,000</p>
+      <p class="grant-card__fact">Jan 2027 &ndash; Dec 2027</p>
+      <p class="grant-card__fact">Role: PI</p>
+    </div>
+    <div>
+      <div class="grant-card__titlerow">
+        <p class="grant-card__name">SoyWrap-AI: AI-Guided Design of Biodegradable Packaging Films from Soybean Hull Waste</p>
+        <span class="grant-card__role">PI</span>
+      </div>
+      <p class="grant-card__funder">Illinois Soybean Center &middot; Co-PIs: Ruplal Choudhary, Punit Kohli</p>
+      <p class="grant-card__desc">Water-resistant, all-soy hull packaging film designed through a confidence-aware AI experimentation loop.</p>
+    </div>
+  </article>
+
+  <article class="grant-card">
+    <div class="grant-card__rail">
+      <p class="grant-card__amount">$50,000</p>
+      <p class="grant-card__fact">Sep 2026 &ndash; Aug 2027</p>
+      <p class="grant-card__fact">Role: PI</p>
+    </div>
+    <div>
+      <div class="grant-card__titlerow">
+        <p class="grant-card__name">NSF I-Corps: Automated AI Reliability Evaluation Tool</p>
+        <span class="grant-card__role">PI</span>
+      </div>
+      <p class="grant-card__funder">National Science Foundation &middot; Award
+        <a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2637735" target="_blank" rel="noopener">#2637735</a></p>
+      <p class="grant-card__desc">Translation potential of a platform that scores AI reliability through a model&rsquo;s public API alone.</p>
+    </div>
+  </article>
+
+  <article class="grant-card">
+    <div class="grant-card__rail">
+      <p class="grant-card__amount">$25,000</p>
+      <p class="grant-card__fact">Aug 2026 &ndash; Dec 2027</p>
+      <p class="grant-card__fact">Role: PI</p>
+    </div>
+    <div>
+      <div class="grant-card__titlerow">
+        <p class="grant-card__name">AGORA: An Agentic-AI Open Red-Team and Assurance Community Lab</p>
+        <span class="grant-card__role">PI</span>
+      </div>
+      <p class="grant-card__funder">IEEE Computer Society &middot; Emerging Technology Grants Program &middot; Award
+        <a href="https://www.computer.org/press-room/2027-emerging-tech-grant-recipients" target="_blank" rel="noopener">#2026-CS-AGORA</a></p>
+      <p class="grant-card__desc">A hands-on community lab on the security of autonomous AI agents.</p>
+    </div>
+  </article>
+
+  <article class="grant-card">
+    <div class="grant-card__rail">
+      <p class="grant-card__amount">$5,400</p>
+      <p class="grant-card__fact">Sep 2025 &ndash; Aug 2028</p>
+      <p class="grant-card__fact">Role: Fellow</p>
+    </div>
+    <div>
+      <div class="grant-card__titlerow">
+        <p class="grant-card__name">IFLIP2 Fellowship: Innovative Flipped Learning Instructional Project</p>
+        <span class="grant-card__role">FELLOW</span>
+      </div>
+      <p class="grant-card__funder">National Science Foundation &middot; IUSE Program &middot; Award
+        <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2439762" target="_blank" rel="noopener">#2439762</a></p>
+      <p class="grant-card__desc">A three-year, multi-institutional STEM education reform cohort.</p>
+    </div>
+  </article>
+
+  <h3 class="grant-group-title">Competitive Computing Allocations</h3>
+
+  <article class="grant-card">
+    <div class="grant-card__rail">
+      <p class="grant-card__amount">10,000<span class="grant-card__unit">GPU-hours</span></p>
+      <p class="grant-card__fact">May 2026 &ndash; May 2027</p>
+      <p class="grant-card__fact">Role: PI</p>
+    </div>
+    <div>
+      <div class="grant-card__titlerow">
+        <p class="grant-card__name">SplitMind: Multimodal AI via Split Learning for Privacy-Critical Visual Intelligence</p>
+        <span class="grant-card__role">PI</span>
+      </div>
+      <p class="grant-card__funder">NSF NAIRR Pilot &middot; NCSA Delta &middot; Award
+        <a href="https://nairrpilot.org/projects/awarded?_requestNumber=NAIRR260054" target="_blank" rel="noopener">#NAIRR260054</a></p>
+      <p class="grant-card__desc">Allocation on the NCSA Delta supercomputer for privacy-preserving multimodal AI research.</p>
+    </div>
+  </article>
 
   <!-- ============ Journal Papers ============ -->
   <h2 class="pub-section">Journal Papers</h2>
@@ -466,7 +621,7 @@
   <ol class="pub-list conf-list">
     <li>
       <b>Alvi Ataur Khalil</b> and Mohammad Ashiqur Rahman.
-      &ldquo;xPoz-Hub — Privacy Infiltration in Payment Channel Hubs through Balance Probing and Transaction Discovery.&rdquo;
+      &ldquo;xPoz-Hub: Privacy Infiltration in Payment Channel Hubs through Balance Probing and Transaction Discovery.&rdquo;
       In: 2025 Annual Computer Security Applications Conference (<b>ACSAC 2025</b>).
     </li>
     <li>

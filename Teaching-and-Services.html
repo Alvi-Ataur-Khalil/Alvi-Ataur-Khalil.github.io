@@ -136,61 +136,100 @@
     }
     .major-section:first-of-type { margin-top: 0.5rem; }
 
-    /* Teaching cards */
-    .teaching-card {
-      background: #fff;
+    /* ===== Teaching: institution group card ===== */
+    .inst-group {
+      background: var(--card);
       border: 1px solid var(--border-soft);
       border-radius: 12px;
-      padding: 1.25rem 1.5rem 1.4rem;
+      padding: 1.1rem 1.2rem;
       margin-bottom: 1.25rem;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .teaching-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.09);
+    .inst-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.75rem;
+      margin: 0 0 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--inst, var(--accent-siu));
     }
-    .teaching-card__role {
+    .inst-head__role {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--heading);
-      margin-bottom: 0.75rem;
+      margin: 0;
     }
-    .course {
-      margin-top: 0.9rem;
-      padding-left: 0.85rem;
-      border-left: 3px solid var(--accent-titan);
+    .inst-head__org {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--brand-mute);
     }
-    .course__name {
+
+    /* ===== Teaching: one box per course ===== */
+    .course-card {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 0.95rem;
+      align-items: start;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.7rem;
+      transition: box-shadow 0.2s ease;
+    }
+    .course-card:last-child { margin-bottom: 0; }
+    .course-card:hover { box-shadow: 0 3px 14px rgba(0,0,0,0.07); }
+    .course-card__art {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      background: #fff;
+    }
+    .course-card__art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: inherit;
+    }
+    .course-card__meta {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--inst, var(--accent-siu));
+      margin: 0 0 0.3rem;
+    }
+    .course-card__name {
       font-family: var(--font-serif);
-      font-size: 1.05rem;
-      font-style: italic;
+      font-size: 1.02rem;
       font-weight: 600;
       color: var(--heading);
-      margin-bottom: 0.35rem;
+      margin: 0 0 0.4rem;
     }
-    .course__points {
+    .course-card__points {
       font-family: var(--font-serif);
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
-      line-height: 1.65;
+      line-height: 1.6;
       list-style: none;
       padding: 0;
       margin: 0;
     }
-    .course__points li {
+    .course-card__points li {
       padding-left: 1rem;
       position: relative;
-      margin-bottom: 0.35rem;
-      text-align: justify;
-      hyphens: auto;
+      margin-bottom: 0.28rem;
     }
-    .course__points li::before {
-      content: '–';
+    .course-card__points li:last-child { margin-bottom: 0; }
+    .course-card__points li::before {
+      content: '\2013';
       position: absolute;
       left: 0;
-      color: var(--accent-titan);
+      color: var(--inst, var(--accent-siu));
       font-weight: 700;
     }
 
@@ -229,7 +268,7 @@
     .committee-list a:hover { border-bottom-style: solid; }
     .committee-list b { font-weight: 700; color: var(--heading); }
 
-    /* Peer-review — two subsection groups */
+    /* Peer-review: two subsection groups */
     .peer-group-title {
       font-family: var(--font-display);
       font-size: 1.15rem;
@@ -302,7 +341,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; scroll-behavior: auto !important; }
-      .teaching-card:hover { transform: none; }
+      .course-card:hover { transform: none; }
     }
 
     main a[href*="siu.edu"]:not(.site-nav a) {
@@ -400,7 +439,9 @@
       .site-header { padding: 0.9rem 1rem; }
       main { padding: 1rem; }
       .major-section { font-size: 1.3rem; }
-      .teaching-card { padding: 1rem 1.1rem 1.15rem; }
+      .inst-group { padding: 0.9rem 0.9rem; }
+      .course-card { grid-template-columns: 1fr; gap: 0.8rem; padding: 0.85rem 0.9rem; }
+      .course-card__art { width: 140px; }
       .peer-list { grid-template-columns: 1fr; }
     }
   </style>
@@ -441,67 +482,143 @@
   <!-- ================= Teaching Experience ================= -->
   <h2 class="major-section">Teaching Experience</h2>
 
-  <article class="teaching-card">
-    <h3 class="teaching-card__role">Assistant Professor, Southern Illinois University</h3>
-    <div class="course">
-      <p class="course__name">Problem Solving with Computers (CS 201)</p>
-      <ul class="course__points">
-        <li>Introduction to computational thinking, algorithmic problem solving, and basic programming concepts for solving real-world problems.</li>
-        <li>Hands-on practice with program design, control structures, data handling, and debugging to build a strong foundation in computer-based problem solving.</li>
-        <li>Taught primarily to students from outside the computer science major.</li>
-      </ul>
+  <!-- SIU Carbondale -->
+  <section class="inst-group" style="--inst: #782F40;">
+    <div class="inst-head">
+      <h3 class="inst-head__role">Assistant Professor</h3>
+      <span class="inst-head__org">Southern Illinois University Carbondale</span>
     </div>
-    <div class="course">
-      <p class="course__name">Digital Forensics — Undergraduate and Graduate Levels (CS 413 &amp; CS 513)</p>
-      <ul class="course__points">
-        <li>Study of legal and ethical issues, storage systems, file systems, and forensics tools.</li>
-        <li>Hands-on experience with network, cloud, and database forensics; admissibility of digital evidence; and counter-forensics reporting.</li>
-        <li>Taught in hybrid format in Fall 2026, with seven online sessions delivered as flipped modules.</li>
-        <li>Project-based, with randomly formed teams solving real-world forensic scenarios.</li>
-      </ul>
-    </div>
-  </article>
 
-  <article class="teaching-card">
-    <h3 class="teaching-card__role">Instructor, Florida International University</h3>
-    <div class="course">
-      <p class="course__name">Network Protocols for Internet of Things (CNT 4165)</p>
-      <ul class="course__points">
-        <li>Study of network protocols specifically tailored for IoT devices and systems.</li>
-        <li>Covered foundational networking concepts before diving into protocols used in IoT environments such as MQTT, CoAP, and IPv6. Lab-based learning where students configured and tested IoT devices.</li>
-        <li>Delivered fully online; assisted in designing the course materials.</li>
-      </ul>
-    </div>
-  </article>
 
-  <article class="teaching-card">
-    <h3 class="teaching-card__role">Graduate Teaching Assistant, Florida International University</h3>
-    <div class="course">
-      <p class="course__name">Senior Design Projects (EEL 4920)</p>
-      <ul class="course__points">
-        <li>A capstone experience for senior students, challenging them to apply their academic knowledge to real-world projects.</li>
-        <li>Served as a mentor for over 100 projects, guiding students through project planning, design, and implementation phases.</li>
-      </ul>
-    </div>
-    <div class="course">
-      <p class="course__name">Digital Forensics (EEL 4802)</p>
-      <ul class="course__points">
-        <li>Undergraduate course on storage and file systems, evidence acquisition and preservation, and the legal and ethical handling of digital evidence.</li>
-        <li>Provided hands-on training in digital forensics.</li>
-      </ul>
-    </div>
-  </article>
+    <article class="course-card">
+      <div class="course-card__art">
+        <img src="images/courses/CS-413-513-Digital-Forensics.png" alt="">
+      </div>
+      <div>
+        <!-- <p class="course-card__meta">CS 413 &amp; CS 513 &middot; Fall 2026 &middot; Hybrid</p> -->
+        <p class="course-card__meta">CS 413 &amp; CS 513 &middot; Hybrid</p>
+        <p class="course-card__name">Digital Forensics: Undergraduate and Graduate Levels</p>
+        <ul class="course-card__points">
+          <li>Study of legal and ethical issues, storage systems, file systems, and forensics tools.</li>
+          <li>Hands-on experience with network, cloud, and database forensics; admissibility of digital evidence; and counter-forensics reporting.</li>
+          <li>Taught in hybrid format in Fall 2026, with seven online sessions delivered as flipped modules.</li>
+          <li>Project-based, with randomly formed teams solving real-world forensic scenarios.</li>
+        </ul>
+      </div>
+    </article>
 
-  <article class="teaching-card">
-    <h3 class="teaching-card__role">Lecturer, Daffodil International University</h3>
-    <div class="course">
-      <p class="course__name">Artificial Intelligence (CSE 412 &amp; 413)</p>
-      <ul class="course__points">
-        <li>Comprehensive introduction to artificial intelligence concepts and techniques. Topics included machine learning, natural language processing, robotics, and intelligent agents.</li>
-        <li>Lectures combined with interactive lab sessions to give students hands-on experience. Emphasis on practical applications in AI, encouraging students to solve real-world problems using AI methodologies.</li>
-      </ul>
+    <article class="course-card">
+      <div class="course-card__art">
+        <img src="images/courses/CS-431-531B-Cyber-physical systems.png" alt="">
+      </div>
+      <div>
+        <p class="course-card__meta">CS 431 &amp; CS 531B &middot; In-Person</p>
+        <p class="course-card__name">Security in Cyber-Physical Systems: Undergraduate and Graduate Levels</p>
+        <ul class="course-card__points">
+          <li>Study of security primitives specific to cyber-physical systems, including threat modeling, adversary capability analysis, and the attack surface of industrial, automotive, and aerial control systems.</li>
+          <li>Hands-on red-team exercises in an isolated testbed covering protocol manipulation, sensor and radio-frequency attacks, false data injection against state estimation, and the evasion and hardening of learning-based detectors.</li>
+          <li>Taught as a graduate seminar built on current literature, with weekly paper reviews and student-led discussion sessions.</li>
+          <li>Research-based, with a semester project that reproduces and extends a published attack or defense into a conference-format paper and a released artifact.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="course-card">
+      <div class="course-card__art">
+        <img src="images/courses/CS-201-Problem-Solving-with-Computers.png" alt="">
+      </div>
+      <div>
+        <p class="course-card__meta">CS 201</p>
+        <p class="course-card__name">Problem Solving with Computers</p>
+        <ul class="course-card__points">
+          <li>Introduction to computational thinking, algorithmic problem solving, and basic programming concepts for solving real-world problems.</li>
+          <li>Hands-on practice with program design, control structures, data handling, and debugging to build a strong foundation in computer-based problem solving.</li>
+          <li>Taught primarily to students from outside the computer science major.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- FIU, instructor -->
+  <section class="inst-group" style="--inst: #1B3C73;">
+    <div class="inst-head">
+      <h3 class="inst-head__role">Instructor</h3>
+      <span class="inst-head__org">Florida International University</span>
     </div>
-  </article>
+
+    <article class="course-card">
+      <div class="course-card__art">
+        <img src="images/courses/CNT-4165-IoT-Network-Protocols.png" alt="">
+      </div>
+      <div>
+        <p class="course-card__meta">CNT 4165 &middot; 2024 &middot; Online</p>
+        <p class="course-card__name">Network Protocols for Internet of Things</p>
+        <ul class="course-card__points">
+          <li>Study of network protocols specifically tailored for IoT devices and systems.</li>
+          <li>Covered foundational networking concepts before diving into protocols used in IoT environments such as MQTT, CoAP, and IPv6. Lab-based learning where students configured and tested IoT devices.</li>
+          <li>Delivered fully online; assisted in designing the course materials.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- FIU, teaching assistant -->
+  <section class="inst-group" style="--inst: #1B3C73;">
+    <div class="inst-head">
+      <h3 class="inst-head__role">Graduate Teaching Assistant</h3>
+      <span class="inst-head__org">Florida International University</span>
+    </div>
+
+    <article class="course-card">
+      <div class="course-card__art">
+        <img src="images/courses/EEL-4920-Senior-Design-Projects.png" alt="">
+      </div>
+      <div>
+        <p class="course-card__meta">EEL 4920</p>
+        <p class="course-card__name">Senior Design Projects</p>
+        <ul class="course-card__points">
+          <li>A capstone experience for senior students, challenging them to apply their academic knowledge to real-world projects.</li>
+          <li>Served as a mentor for over 100 projects, guiding students through project planning, design, and implementation phases.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="course-card">
+      <div class="course-card__art">
+        <img src="images/courses/EEL-4802-Digital-Forensics.png" alt="">
+      </div>
+      <div>
+        <p class="course-card__meta">EEL 4802</p>
+        <p class="course-card__name">Digital Forensics</p>
+        <ul class="course-card__points">
+          <li>Undergraduate course on storage and file systems, evidence acquisition and preservation, and the legal and ethical handling of digital evidence.</li>
+          <li>Provided hands-on training in digital forensics.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- Daffodil International University -->
+  <section class="inst-group" style="--inst: #2F6B2F;">
+    <div class="inst-head">
+      <h3 class="inst-head__role">Lecturer</h3>
+      <span class="inst-head__org">Daffodil International University</span>
+    </div>
+
+    <article class="course-card">
+      <div class="course-card__art">
+        <img src="images/courses/CSE-412-413-Artificial-Intelligence.png" alt="">
+      </div>
+      <div>
+        <p class="course-card__meta">CSE 412 &amp; 413 &middot; 2018</p>
+        <p class="course-card__name">Artificial Intelligence</p>
+        <ul class="course-card__points">
+          <li>Comprehensive introduction to artificial intelligence concepts and techniques. Topics included machine learning, natural language processing, robotics, and intelligent agents.</li>
+          <li>Lectures combined with interactive lab sessions to give students hands-on experience. Emphasis on practical applications in AI, encouraging students to solve real-world problems using AI methodologies.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
 
   <!-- ================= Professional Services ================= -->
   <h2 class="major-section">Professional Services</h2>
@@ -514,19 +631,13 @@
   <p class="service-context">Conference Chair / Committee Member</p>
   <ul class="committee-list">
     <li>
-      Served as an Evaluator for the <a href="https://www.societyforscience.org/regeneron-sts/" target="_blank" rel="noopener">Regeneron
-              Science Talent Search 2027</a>, organized by the Society for
-      Science, reviewing research projects and applications from high school seniors nationwide as one of
-      approximately 250 PhD-level evaluators.
-    </li>
-    <li>
       Served as the Track Chair for Track 4: Network and Communication Security and Privacy of the
       IEEE SaTC Conference,
       focusing on IoT network and communication security, blockchain for IoT, secure IoT protocols,
       and next-generation IoT security (<a href="https://satcconf.com/index.html" target="_blank" rel="noopener">SaTC 2027</a>).
     </li>
     <li>
-      Led the panel &ldquo;Trustworthy AI in Practice: Emerging Threats and Privacy-Preserving
+      Leading the panel &ldquo;Trustworthy AI in Practice: Emerging Threats and Privacy-Preserving
       Solutions for Illinois Healthcare and High-Stakes Systems&rdquo; at the 2026 Illinois Innovation
       Network Conference
       (<a href="https://iin.uillinois.edu/conference/" target="_blank" rel="noopener">IIN 2026</a>).
@@ -610,15 +721,15 @@
 
   <h3 class="peer-group-title">Journals</h3>
   <ul class="peer-list">
-    <li>IEEE Transactions on Information Forensics and Security (TIFS) <span class="impact">— IF 6.3</span></li>
-    <li>IEEE Transactions on Industrial Informatics (TII) <span class="impact">— IF 12.3</span></li>
-    <li>IEEE Internet of Things Journal (IoT-J) <span class="impact">— IF 10.2</span></li>
-    <li>IEEE Transactions on Big Data (TBD) <span class="impact">— IF 7.5</span></li>
-    <li>IEEE Transactions on Wireless Communications (TWC) <span class="impact">— IF 8.9</span></li>
-    <li>IEEE Transactions on Dependable and Secure Computing (TDSC) <span class="impact">— IF 7.3</span></li>
-    <li>IEEE Transactions on Vehicular Technology (TVT) <span class="impact">— IF 6.8</span></li>
-    <li>Elsevier Computers &amp; Security <span class="impact">— IF 4.8</span></li>
-        <li>IEEE Transactions on Mobile Computing (TMC) <span class="impact">— IF 6.6</span></li>
+    <li>IEEE Transactions on Information Forensics and Security (TIFS) <span class="impact">&middot; IF 6.3</span></li>
+    <li>IEEE Transactions on Industrial Informatics (TII) <span class="impact">&middot; IF 12.3</span></li>
+    <li>IEEE Internet of Things Journal (IoT-J) <span class="impact">&middot; IF 10.2</span></li>
+    <li>IEEE Transactions on Big Data (TBD) <span class="impact">&middot; IF 7.5</span></li>
+    <li>IEEE Transactions on Wireless Communications (TWC) <span class="impact">&middot; IF 8.9</span></li>
+    <li>IEEE Transactions on Dependable and Secure Computing (TDSC) <span class="impact">&middot; IF 7.3</span></li>
+    <li>IEEE Transactions on Vehicular Technology (TVT) <span class="impact">&middot; IF 6.8</span></li>
+    <li>Elsevier Computers &amp; Security <span class="impact">&middot; IF 4.8</span></li>
+        <li>IEEE Transactions on Mobile Computing (TMC) <span class="impact">&middot; IF 6.6</span></li>
   </ul>
 
   <h3 class="peer-group-title">Conferences</h3>
