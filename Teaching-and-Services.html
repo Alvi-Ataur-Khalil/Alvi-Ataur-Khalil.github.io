@@ -233,6 +233,111 @@
       font-weight: 700;
     }
 
+    /* ===== Section labels (small caps + rule) ===== */
+    .svc-label {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 1.7rem 0 0.75rem;
+    }
+    .svc-label span {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-siu);
+      white-space: nowrap;
+    }
+    .svc-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-soft);
+    }
+
+    /* ===== Professional services: leadership cards ===== */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1.4rem;
+    }
+    .lead-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--accent-siu);
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      transition: box-shadow 0.2s ease;
+    }
+    .lead-card:hover { box-shadow: 0 5px 16px rgba(0,0,0,0.09); }
+    .lead-card__role {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-titan);
+      margin: 0 0 0.25rem;
+    }
+    .lead-card__venue {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin: 0 0 0.2rem;
+    }
+    .lead-card__detail {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* ===== Professional services: service rows ===== */
+    .svc-rows { margin-bottom: 1.2rem; }
+    .svc-row {
+      display: grid;
+      grid-template-columns: 172px minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: baseline;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .svc-row:last-child { border-bottom: none; }
+    .svc-row__venue {
+      justify-self: start;
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent-siu);
+      background: color-mix(in srgb, var(--accent-siu) 8%, #fff);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .svc-row__venue a { color: inherit; border-bottom-color: transparent; }
+    .svc-row__venue a:hover { color: inherit; border-bottom-color: currentColor; }
+    .svc-row__what {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+    .svc-row a, .lead-card a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .svc-row a:hover, .lead-card a:hover {
+      color: var(--accent-siu);
+      border-bottom-color: currentColor;
+    }
+
     /* Committee list */
     .committee-list {
       list-style: none;
@@ -269,60 +374,116 @@
     .committee-list b { font-weight: 700; color: var(--heading); }
 
     /* Peer-review: two subsection groups */
-    .peer-group-title {
+                /* ===== University service box ===== */
+    .uni-box {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 0.95rem 1.2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .uni-box__org {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--heading);
-      margin: 1.5rem 0 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
+      margin: 0 0 0.6rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 2px solid var(--accent-siu);
     }
-    .peer-group-title::before {
-      content: '';
-      display: inline-block;
-      width: 4px;
-      height: 1.1em;
-      background: var(--accent-siu);
-      border-radius: 2px;
+    .uni-group {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-siu);
+      margin: 0.9rem 0 0.4rem;
     }
-    .service-context {
+    .uni-group:first-of-type { margin-top: 0; }
+    .uni-item {
       font-family: var(--font-serif);
-      font-size: 1rem;
-      font-weight: 600;
-      font-style: italic;
-      color: var(--text-muted);
-      margin: 1rem 0 0.5rem;
-      padding-left: 0.6rem;
-      border-left: 2px solid var(--border);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--text);
+      margin: 0 0 0.25rem;
     }
-    .peer-list {
+    .uni-item:last-child { margin-bottom: 0; }
+    .uni-item__term {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: var(--brand-mute);
+    }
+
+    /* ===== Peer review: journal cards ===== */
+    .jrnl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .jrnl-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .jrnl-card:hover {
+      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+      border-color: var(--border);
+    }
+    .jrnl-card__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .jrnl-card__abbr {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+    .jrnl-card__if {
+      flex: none;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent-siu);
+      background: color-mix(in srgb, var(--accent-siu) 8%, #fff);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .jrnl-card__name {
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--brand-mute);
+      margin: 0.2rem 0 0;
+    }
+
+    /* ===== Peer review: conference chips ===== */
+    .conf-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
       list-style: none;
       padding: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 0.4rem 1.25rem;
+      margin: 0;
     }
-    .peer-list li {
-      font-family: var(--font-serif);
-      font-size: 0.98rem;
-      line-height: 1.55;
-      padding-left: 1.1rem;
-      position: relative;
-      color: var(--text);
-    }
-    .peer-list li::before {
-      content: '›';
-      position: absolute;
-      left: 0;
-      color: var(--accent-titan);
-      font-weight: 700;
-    }
-    .peer-list .impact {
+    .conf-chips li {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
       color: var(--text-muted);
-      font-size: 0.92rem;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.09);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
     }
+
 
     /* Footer */
     .site-footer {
@@ -432,9 +593,6 @@
 @media (max-width: 520px) {
   .site-nav a { padding: 0.75rem 0.25rem; font-size: 0.95rem; }
 }
-    @media (max-width: 960px) {
-
-    }
     @media (max-width: 520px) {
       .site-header { padding: 0.9rem 1rem; }
       main { padding: 1rem; }
@@ -442,7 +600,8 @@
       .inst-group { padding: 0.9rem 0.9rem; }
       .course-card { grid-template-columns: 1fr; gap: 0.8rem; padding: 0.85rem 0.9rem; }
       .course-card__art { width: 140px; }
-      .peer-list { grid-template-columns: 1fr; }
+      .jrnl-grid { grid-template-columns: 1fr; }
+      .svc-row { grid-template-columns: 1fr; gap: 0.15rem; }
     }
   </style>
 </head>
@@ -518,8 +677,6 @@
         </ul>
       </div>
     </article>
-
-    
 
     <article class="course-card">
       <div class="course-card__art">
@@ -621,81 +778,77 @@
   <!-- ================= Professional Services ================= -->
   <h2 class="major-section">Professional Services</h2>
 
-
-
   <!-- --- External Services --- -->
-  <h3 class="peer-group-title">External Services</h3>
+  <h3 class="svc-label"><span>Conference Leadership</span></h3>
+  <div class="lead-grid">
+    <div class="lead-card">
+      <p class="lead-card__role">Track Chair</p>
+      <p class="lead-card__venue"><a href="https://satcconf.com/index.html" target="_blank" rel="noopener">IEEE SaTC 2027</a></p>
+      <p class="lead-card__detail">Track 4: Network and Communication Security and Privacy, covering IoT network security,
+        blockchain for IoT, secure IoT protocols, and next-generation IoT security.</p>
+    </div>
+    <div class="lead-card">
+      <p class="lead-card__role">Panel Lead</p>
+      <p class="lead-card__venue"><a href="https://iin.uillinois.edu/conference/" target="_blank" rel="noopener">Illinois Innovation Network 2026</a></p>
+      <p class="lead-card__detail">&ldquo;Trustworthy AI in Practice: Emerging Threats and Privacy-Preserving Solutions for
+        Illinois Healthcare and High-Stakes Systems.&rdquo;</p>
+    </div>
+  </div>
 
-  <p class="service-context">Conference Chair / Committee Member</p>
-  <ul class="committee-list">
-    <li>
-      Served as the Track Chair for Track 4: Network and Communication Security and Privacy of the
-      IEEE SaTC Conference,
-      focusing on IoT network and communication security, blockchain for IoT, secure IoT protocols,
-      and next-generation IoT security (<a href="https://satcconf.com/index.html" target="_blank" rel="noopener">SaTC 2027</a>).
-    </li>
-    <li>
-      Leading the panel &ldquo;Trustworthy AI in Practice: Emerging Threats and Privacy-Preserving
-      Solutions for Illinois Healthcare and High-Stakes Systems&rdquo; at the 2026 Illinois Innovation
-      Network Conference
-      (<a href="https://iin.uillinois.edu/conference/" target="_blank" rel="noopener">IIN 2026</a>).
-    </li>
-    <li>
-      Served as a member of the Technical Program Committee of the <b>NeurIPS 2026 Workshop</b> on
-      &ldquo;Secure and Trustworthy Quantum Machine Learning&rdquo;
-      (<a href="https://satquml.github.io/" target="_blank" rel="noopener">SaTQuML</a>).
-    </li>
-    <li>
-      Served as a member of the Technical Program Committee of the 38th IEEE International Conference on
-      Tools with Artificial Intelligence
-      (<a href="https://ictai.computer.org/2026/" target="_blank" rel="noopener">ICTAI 2026</a>).
-    </li>
-    <li>
-      Served as a member of the Technical Program Committee of the Workshop on
-      &ldquo;AI-Native Networking–Compute Co-Design for Emerging 6G Applications&rdquo; at the
-      IEEE Consumer Communications and Networking Conference
-      (<a href="https://ccnc2027.ieee-ccnc.org/" target="_blank" rel="noopener">CCNC 2027</a>).
-    </li>
-    <li>
-      Served as a member of the Technical Program Committee of the 23rd IEEE International Conference
-      on Mobile Ad-Hoc and Smart Systems
-      (<a href="https://mass-conf.github.io/2026/" target="_blank" rel="noopener">IEEE MASS 2026</a>).
-    </li>
-    <li>
-      Served as the <b>Co-Chair</b> of the
-      <a href="https://www.icmla-conference.org/icmla26/ss8.html" target="_blank" rel="noopener">Special Session</a>
-      on &ldquo;Graph Machine Learning for Complex Systems and Applications&rdquo; at the International Conference
-      on Machine Learning and Applications
-      (<a href="https://www.icmla-conference.org/icmla26/" target="_blank" rel="noopener">ICMLA 2026</a>).
-    </li>
-    <li>
-      Served as the <b>Co-Chair</b> of the
-      <a href="https://www.ieeesmc2026.org/Content/3014982.html" target="_blank" rel="noopener">Special Session</a>
-      on &ldquo;Advances in Multimodal AI: Method and Application&rdquo; at the IEEE International Conference on
-      Systems, Man, and Cybernetics
-      (<a href="https://www.ieeesmc2026.org/" target="_blank" rel="noopener">IEEE SMC 2026</a>).
-    </li>
-    <li>
-      Served as the <b>Co-Chair</b> of the
-      <a href="https://www.icmla-conference.org/icmla26/ss5.html" target="_blank" rel="noopener">Special Session</a>
-      on &ldquo;Multi-modal Machine Learning in Practice&rdquo; at the International Conference on Machine Learning
-      and Applications
-      (<a href="https://www.icmla-conference.org/icmla26/" target="_blank" rel="noopener">ICMLA 2026</a>).
-    </li>
-    <li>
-      Served as a member of the Scientific Program Committee for the 12th IEEE Swiss Conference on Data Science
-      (<a href="https://sds2025.ch/" target="_blank" rel="noopener">SDS 2025</a>),
-      taking place on June 26–27, 2025, in Zürich, Switzerland.
-    </li>
-    <li>
-      Served as a member of the Technical Program Committee of the Special Session on Multi-modal Machine
-      Learning in Practice: Algorithms and Applications
-      (<a href="https://www.icmla-conference.org/icmla25/ss3.html" target="_blank" rel="noopener">MAPLE 2025</a>)
-      at IEEE ICMLA 2025.
-    </li>
-  </ul>
+  <h3 class="svc-label"><span>Special Session Co-Chair</span></h3>
+  <div class="svc-rows">
+    <div class="svc-row">
+      <span class="svc-row__venue"><a href="https://www.icmla-conference.org/icmla26/" target="_blank" rel="noopener">ICMLA 2026</a></span>
+      <span class="svc-row__what"><a href="https://www.icmla-conference.org/icmla26/ss8.html" target="_blank" rel="noopener">Graph Machine Learning for Complex Systems and Applications</a></span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-row__venue"><a href="https://www.ieeesmc2026.org/" target="_blank" rel="noopener">IEEE SMC 2026</a></span>
+      <span class="svc-row__what"><a href="https://www.ieeesmc2026.org/Content/3014982.html" target="_blank" rel="noopener">Advances in Multimodal AI: Method and Application</a></span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-row__venue"><a href="https://www.icmla-conference.org/icmla26/" target="_blank" rel="noopener">ICMLA 2026</a></span>
+      <span class="svc-row__what"><a href="https://www.icmla-conference.org/icmla26/ss5.html" target="_blank" rel="noopener">Multi-modal Machine Learning in Practice</a></span>
+    </div>
+  </div>
 
-  <p class="service-context">Invited Talks</p>
+  <h3 class="svc-label"><span>Program Committee Member</span></h3>
+  <div class="svc-rows">
+    <div class="svc-row">
+      <span class="svc-row__venue"><a href="https://satquml.github.io/" target="_blank" rel="noopener">NeurIPS 2026</a></span>
+      <span class="svc-row__what">Workshop on Secure and Trustworthy Quantum Machine Learning (SaTQuML)</span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-row__venue"><a href="https://ictai.computer.org/2026/" target="_blank" rel="noopener">ICTAI 2026</a></span>
+      <span class="svc-row__what">38th IEEE International Conference on Tools with Artificial Intelligence</span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-row__venue"><a href="https://mass-conf.github.io/2026/" target="_blank" rel="noopener">IEEE MASS 2026</a></span>
+      <span class="svc-row__what">23rd IEEE International Conference on Mobile Ad-Hoc and Smart Systems</span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-row__venue"><a href="https://ccnc2027.ieee-ccnc.org/" target="_blank" rel="noopener">IEEE CCNC 2027</a></span>
+      <span class="svc-row__what">Workshop on AI-Native Networking and Compute Co-Design for Emerging 6G Applications</span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-row__venue"><a href="https://sds2025.ch/" target="_blank" rel="noopener">SDS 2025</a></span>
+      <span class="svc-row__what">Scientific Program Committee, 12th IEEE Swiss Conference on Data Science, Z&uuml;rich</span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-row__venue"><a href="https://www.icmla-conference.org/icmla25/ss3.html" target="_blank" rel="noopener">MAPLE 2025</a></span>
+      <span class="svc-row__what">Special Session on Multi-modal Machine Learning in Practice, at IEEE ICMLA 2025</span>
+    </div>
+  </div>
+
+  <h3 class="svc-label"><span>Review Panels and Outreach</span></h3>
+  <div class="svc-rows">
+    <div class="svc-row">
+      <span class="svc-row__venue">Regeneron STS 2027</span>
+      <span class="svc-row__what">Evaluator, reviewing research projects and applications from high school seniors
+        nationwide as one of approximately 250 PhD-level evaluators.</span>
+    </div>
+  </div>
+
+  <h3 class="svc-label"><span>Invited Talks</span></h3>
   <ul class="committee-list">
     <li>
       Invited for a seminar talk on <b>Cybersecurity and Blockchain</b> for the Department of Computer Science
@@ -704,47 +857,110 @@
   </ul>
 
     <!-- --- University Service --- -->
-  <h3 class="peer-group-title">University Service</h3>
-  <p class="service-context">Southern Illinois University Carbondale</p>
-  <ul class="committee-list">
-    <li>Member, Faculty Senate Undergraduate Education Policy Committee (Fall 2026 – Present).</li>
-    <li>Member, Faculty Senate Elections Committee (Fall 2026 – Present).</li>
-    <!-- <li>Faculty Volunteer, Class of 2030 Freshman Convocation (Fall 2026).</li> -->
-    <li>AI Undergraduate Studies Committee [Curriculum] (Fall 2026 – Spring 2027).</li>
-    <li>CS Undergraduate Studies Committee [Curriculum / Assessment / Accreditation] (Fall 2025 – Spring 2027).</li>
-  </ul>
+  <h3 class="svc-label"><span>University Service</span></h3>
+  <div class="uni-box">
+    <p class="uni-box__org">SIU Carbondale</p>
+
+    <p class="uni-group">Faculty Senate</p>
+    <p class="uni-item">Undergraduate Education Policy Committee
+      <span class="uni-item__term">&middot; Fall 2026 &ndash; Present</span></p>
+    <p class="uni-item">Elections Committee
+      <span class="uni-item__term">&middot; Fall 2026 &ndash; Present</span></p>
+
+    <p class="uni-group">School of Computing &middot; Curriculum, Assessment, and Accreditation</p>
+    <p class="uni-item">CS Undergraduate Studies Committee
+      <span class="uni-item__term">&middot; Fall 2025 &ndash; Spring 2027</span></p>
+    <p class="uni-item">AI Undergraduate Studies Committee
+      <span class="uni-item__term">&middot; Fall 2026 &ndash; Spring 2027</span></p>
+    <!-- <p class="uni-item">Faculty Volunteer, Class of 2030 Freshman Convocation
+      <span class="uni-item__term">&middot; Fall 2026</span></p> -->
+  </div>
 
   <!-- ================= Peer-Review Activities ================= -->
   <h2 class="major-section">Peer-Review Activities</h2>
 
-  <h3 class="peer-group-title">Journals</h3>
-  <ul class="peer-list">
-    <li>IEEE Transactions on Information Forensics and Security (TIFS) <span class="impact">&middot; IF 6.3</span></li>
-    <li>IEEE Transactions on Industrial Informatics (TII) <span class="impact">&middot; IF 12.3</span></li>
-    <li>IEEE Internet of Things Journal (IoT-J) <span class="impact">&middot; IF 10.2</span></li>
-    <li>IEEE Transactions on Big Data (TBD) <span class="impact">&middot; IF 7.5</span></li>
-    <li>IEEE Transactions on Wireless Communications (TWC) <span class="impact">&middot; IF 8.9</span></li>
-    <li>IEEE Transactions on Dependable and Secure Computing (TDSC) <span class="impact">&middot; IF 7.3</span></li>
-    <li>IEEE Transactions on Vehicular Technology (TVT) <span class="impact">&middot; IF 6.8</span></li>
-    <li>Elsevier Computers &amp; Security <span class="impact">&middot; IF 4.8</span></li>
-        <li>IEEE Transactions on Mobile Computing (TMC) <span class="impact">&middot; IF 6.6</span></li>
-  </ul>
+  <h3 class="svc-label"><span>Journals</span></h3>
+  <div class="jrnl-grid">
+    <div class="jrnl-card">
+      <div class="jrnl-card__top">
+        <span class="jrnl-card__abbr">TII</span>
+        <span class="jrnl-card__if">IF 12.3</span>
+      </div>
+      <p class="jrnl-card__name">IEEE Transactions on Industrial Informatics</p>
+    </div>
+    <div class="jrnl-card">
+      <div class="jrnl-card__top">
+        <span class="jrnl-card__abbr">IoT-J</span>
+        <span class="jrnl-card__if">IF 10.2</span>
+      </div>
+      <p class="jrnl-card__name">IEEE Internet of Things Journal</p>
+    </div>
+    <div class="jrnl-card">
+      <div class="jrnl-card__top">
+        <span class="jrnl-card__abbr">TWC</span>
+        <span class="jrnl-card__if">IF 8.9</span>
+      </div>
+      <p class="jrnl-card__name">IEEE Transactions on Wireless Communications</p>
+    </div>
+    <div class="jrnl-card">
+      <div class="jrnl-card__top">
+        <span class="jrnl-card__abbr">TBD</span>
+        <span class="jrnl-card__if">IF 7.5</span>
+      </div>
+      <p class="jrnl-card__name">IEEE Transactions on Big Data</p>
+    </div>
+    <div class="jrnl-card">
+      <div class="jrnl-card__top">
+        <span class="jrnl-card__abbr">TDSC</span>
+        <span class="jrnl-card__if">IF 7.3</span>
+      </div>
+      <p class="jrnl-card__name">IEEE Transactions on Dependable and Secure Computing</p>
+    </div>
+    <div class="jrnl-card">
+      <div class="jrnl-card__top">
+        <span class="jrnl-card__abbr">TVT</span>
+        <span class="jrnl-card__if">IF 6.8</span>
+      </div>
+      <p class="jrnl-card__name">IEEE Transactions on Vehicular Technology</p>
+    </div>
+    <div class="jrnl-card">
+      <div class="jrnl-card__top">
+        <span class="jrnl-card__abbr">TMC</span>
+        <span class="jrnl-card__if">IF 6.6</span>
+      </div>
+      <p class="jrnl-card__name">IEEE Transactions on Mobile Computing</p>
+    </div>
+    <div class="jrnl-card">
+      <div class="jrnl-card__top">
+        <span class="jrnl-card__abbr">TIFS</span>
+        <span class="jrnl-card__if">IF 6.3</span>
+      </div>
+      <p class="jrnl-card__name">IEEE Transactions on Information Forensics and Security</p>
+    </div>
+    <div class="jrnl-card">
+      <div class="jrnl-card__top">
+        <span class="jrnl-card__abbr">Computers &amp; Security</span>
+        <span class="jrnl-card__if">IF 4.8</span>
+      </div>
+      <p class="jrnl-card__name">Elsevier Computers &amp; Security</p>
+    </div>
+  </div>
 
-  <h3 class="peer-group-title">Conferences</h3>
-  <ul class="peer-list">
-    <li>IEEE International Conference on Communication (ICC)</li>
-    <li>Blockchain Research &amp; Applications for Innovative Networks and Services (BRAINS)</li>
-    <li>IEEE Wireless Communications and Networking Conference (WCNC)</li>
-    <li>Applied Cryptography and Network Security (ACNS)</li>
-    <li>International Conference on Network and Service Management (CNSM)</li>
-    <li>IEEE SmartGridComm</li>
-    <li>IEEE International Conference on Metaverse Computing, Networking and Applications (MetaCom)</li>
-    <li>IEEE International Conference on Digital Health (ICDH)</li>
-    <li>IEEE International Conference on Machine Learning and Applications (ICMLA)</li>
-    <li>IEEE International Conference on Mobile Ad-Hoc and Smart Systems (MASS)</li>
-    <li>IEEE International Conference on Systems, Man, and Cybernetics (SMC)</li>
-    <li>Conference on Neural Information Processing Systems (NeurIPS)</li>
-    <li>IEEE Conference on Communications and Network Security (CNS)</li>
+  <h3 class="svc-label"><span>Conferences</span></h3>
+  <ul class="conf-chips">
+    <li title="Conference on Neural Information Processing Systems">NeurIPS</li>
+    <li title="IEEE International Conference on Communications">IEEE ICC</li>
+    <li title="Applied Cryptography and Network Security">ACNS</li>
+    <li title="IEEE Conference on Communications and Network Security">IEEE CNS</li>
+    <li title="IEEE Wireless Communications and Networking Conference">IEEE WCNC</li>
+    <li title="International Conference on Network and Service Management">CNSM</li>
+    <li title="Blockchain Research and Applications for Innovative Networks and Services">BRAINS</li>
+    <li title="IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids">IEEE SmartGridComm</li>
+    <li title="IEEE International Conference on Metaverse Computing, Networking and Applications">IEEE MetaCom</li>
+    <li title="IEEE International Conference on Digital Health">IEEE ICDH</li>
+    <li title="IEEE International Conference on Machine Learning and Applications">ICMLA</li>
+    <li title="IEEE International Conference on Mobile Ad-Hoc and Smart Systems">IEEE MASS</li>
+    <li title="IEEE International Conference on Systems, Man, and Cybernetics">IEEE SMC</li>
   </ul>
 
 </main>
