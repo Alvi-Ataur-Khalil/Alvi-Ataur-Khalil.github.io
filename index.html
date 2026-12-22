@@ -263,6 +263,56 @@
       font-style: italic;
     }
 
+
+    /* Research support logo strip */
+    .support {
+      margin-top: 1.5rem;
+      background: #faf9f8;
+      border-radius: 10px;
+      padding: 1.1rem 1rem;
+    }
+    .support__label {
+      text-align: center;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-siu);
+      margin: 0 0 1rem;
+    }
+    .support__logos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem 0;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .support__logos li {
+      display: flex;
+      align-items: center;
+      padding: 0 1.25rem;
+      border-right: 1px solid var(--border-soft);
+    }
+    .support__logos li:last-child { border-right: none; }
+    .support__logos img {
+      max-height: 46px;
+      width: auto;
+      display: block;
+    }
+    /* optical size tweaks: seals read smaller than wordmarks at the same height */
+    .support__logos .logo-tall img { max-height: 56px; }
+    .support__logos .logo-wide img { max-height: 38px; }
+
+    @media (max-width: 760px) {
+      .support__logos li { padding: 0 0.85rem; border-right: none; }
+      .support__logos img { max-height: 38px; }
+      .support__logos .logo-tall img { max-height: 46px; }
+    }
+
     /* Awards — trophy icon as background so inline content flows normally */
     .awards { display: flex; flex-direction: column; gap: 1.25rem; }
     .awards li {
@@ -642,13 +692,24 @@ AI-enabled platforms remain trustworthy, adaptable, and secure by design.</p>
           I primarily apply data-centric machine learning, privacy-preserving and cryptographic protocol
           design, formal verification, and game-theoretic modeling in my research.
         </p>
+                <div class="support">
+          <p class="support__label">Research Supported By</p>
+          <ul class="support__logos">
+            <li class="logo-tall"><img src="images/sponsors/nsf.png" alt="National Science Foundation"></li>
+            <li><img src="images/sponsors/ieee-cs.png" alt="IEEE Computer Society"></li>
+            <li class="logo-wide"><img src="images/sponsors/soybean-center.png" alt="Illinois Soybean Center"></li>
+            <li><img src="images/sponsors/access.png" alt="NSF ACCESS"></li>
+            <li><img src="images/sponsors/nairr.png" alt="NSF NAIRR Pilot"></li>
+            <li class="logo-tall"><img src="images/sponsors/siu.png" alt="Southern Illinois University Carbondale"></li>
+          </ul>
+        </div>
       </section>
 
       <!-- Awards -->
       <section aria-labelledby="awards-title">
         <h2 class="section-title" id="awards-title">Awards and Honors</h2>
         <ul class="awards">
-            <li>Recognized as a graduate of <strong>Operation Mousetrap</strong>, SIU&rsquo;s 10-week faculty
+            <li>Recognized for completing the <strong>Operation Mousetrap</strong>, SIU&rsquo;s 10-week faculty
               entrepreneurship program, at the Innovation and Entrepreneurship Showcase held at the
               Dunn-Richmond Economic Development Center.</li>
           <li>Awarded the <a href="https://www.computer.org/volunteering/awards/scholarships/upe-student-award/upe-winners" target="_blank" rel="noopener">Upsilon Pi Epsilon (UPE) Honor Society Scholarship 2024</a> with the IEEE Computing
@@ -693,7 +754,8 @@ AI-enabled platforms remain trustworthy, adaptable, and secure by design.</p>
              (Award #<a href="https://allocations.access-ci.org/current-projects?_requestNumber=CIS262928" target="_blank" rel="noopener">CIS262928</a>).</li>
             <li><b>[December 2026]</b> Received a $15K seed grant from the <b>Illinois Soybean Center</b>
               as the Principal Investigator (PI) for <i>SoyWrap-AI</i>.</li>
-            <li><b>[December 2026]</b> Completed <b>Operation Mousetrap</b>, SIU&rsquo;s 10-week faculty
+            <li><b>[December 2026]</b> My Honors seminar proposal on <i>Human and AI Perception</i> was approved and awarded $5K by the <b>Honors Advisory Council.</b></li>
+              <li><b>[December 2026]</b> Completed <b>Operation Mousetrap</b>, SIU&rsquo;s 10-week faculty
               entrepreneurship program, and was recognized at the <a href="https://econdev.siu.edu/" target="_blank" rel="noopener">Innovation and Entrepreneurship Showcase</a> 
               at Dunn-Richmond.</li>
             <li><b>[November 2026]</b> Completed the <b>IEEE ComSoc</b> course &ldquo;Post-Quantum
