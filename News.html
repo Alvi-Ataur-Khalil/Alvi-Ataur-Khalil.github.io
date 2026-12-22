@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alvi Ataur Khalil - News</title>
+  <meta name="description" content="News and updates from the TITANS Lab and Alvi Ataur Khalil, including awards, grants, publications, and talks.">
+  <link rel="icon" href="images/favicon.png">
+
+  <link rel="canonical" href="https://alvi-ataur-khalil.github.io/News.html">
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alvi Ataur Khalil">
+  <meta property="og:title" content="News | Alvi Ataur Khalil">
+  <meta property="og:description" content="News and updates from the TITANS Lab and Alvi Ataur Khalil, including awards, grants, publications, and talks.">
+  <meta property="og:url" content="https://alvi-ataur-khalil.github.io/News.html">
+  <meta property="og:image" content="https://alvi-ataur-khalil.github.io/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alvi Ataur Khalil, Assistant Professor of Computer Science at Southern Illinois University Carbondale">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="News | Alvi Ataur Khalil">
+  <meta name="twitter:description" content="News and updates from the TITANS Lab and Alvi Ataur Khalil.">
+  <meta name="twitter:image" content="https://alvi-ataur-khalil.github.io/images/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&family=Oswald:wght@400;500&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --text: #1c1c1c;
+      --text-muted: #555;
+      --heading: #111;
+      --brand-mute: #8a8a8a;
+      --border: #d8d8d8;
+      --border-soft: #eaeaea;
+      --card: #f5f5f4;
+      --accent-siu: #782F40;
+      --accent-titan: #0a9d90;
+      --accent-link: #0b5cad;
+      --focus-ring: #0a9d90;
+
+      --font-body:    'Open Sans', system-ui, -apple-system, Segoe UI, sans-serif;
+      --font-display: 'Montserrat', system-ui, sans-serif;
+      --font-serif:   'Titillium Web', system-ui, sans-serif;
+      --font-brand:   'Oswald', system-ui, sans-serif;
+
+      --container: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    img, svg { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    h1, h2, h3, h4, p, ul, ol { margin: 0; }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1rem 1.5rem;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .site-header__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-brand);
+      font-weight: 400;
+      font-size: 1.15rem;
+      letter-spacing: 0.18em;
+      color: var(--brand-mute);
+      text-decoration: none;
+      transition: color 0.15s;
+      white-space: nowrap;
+    }
+    .brand:hover { color: var(--text); }
+    .site-nav { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+    .site-nav a {
+      color: #2a2a2a;
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+    .site-nav a:hover { border-bottom-color: var(--accent-titan); }
+    .site-nav a[aria-current="page"] { border-bottom-color: var(--accent-siu); color: var(--text); }
+
+    main { max-width: var(--container); margin: 0 auto; padding: 1.5rem 1.5rem 0; }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--heading);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin: 0.5rem 0 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-siu);
+    }
+
+    /* Year jump links */
+    .year-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+    }
+    .year-jump a {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.09);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .year-jump a:hover { color: var(--accent-siu); border-color: var(--accent-siu); }
+
+    /* Year label */
+    .year-label {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 2rem 0 1rem;
+      scroll-margin-top: 5rem;
+    }
+    .year-label span {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-siu);
+      white-space: nowrap;
+    }
+    .year-label::after { content: ''; flex: 1; height: 1px; background: var(--border-soft); }
+
+    /* News entry */
+    .news-item {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 1.4rem;
+      align-items: start;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .news-item--notext { grid-template-columns: minmax(0, 1fr); }
+    .news-item:last-child { border-bottom: none; }
+    .news-item__media {
+      background: var(--card);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    }
+    .news-item__media img { width: 100%; height: auto; display: block; }
+    .news-item__date {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-siu);
+      margin: 0 0 0.35rem;
+    }
+    .news-item__headline {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--heading);
+      margin: 0 0 0.45rem;
+    }
+    .news-item__body {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .news-item a {
+      color: var(--accent-link);
+      text-decoration: none;
+      border-bottom: 1px dotted currentColor;
+    }
+    .news-item a:hover { border-bottom-style: solid; }
+    .news-item b, .news-item strong { color: var(--heading); }
+
+    .back-top {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: var(--brand-mute);
+      text-decoration: none;
+      margin: 0.25rem 0 0;
+    }
+    .back-top:hover { color: var(--accent-siu); }
+
+    /* Footer */
+    .site-footer {
+      background: #2a2a2a;
+      color: #b8b8b8;
+      text-align: center;
+      padding: 1.75rem 1rem;
+      font-size: 0.9rem;
+      margin-top: 4rem;
+    }
+
+    a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+
+/* ============ Mobile hamburger menu ============ */
+.nav-toggle,
+.nav-toggle-label { display: none; }
+
+@media (max-width: 960px) {
+  .nav-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    border-radius: 6px;
+    color: var(--text);
+    transition: background-color 0.15s;
+  }
+  .nav-toggle-label:hover { background-color: var(--card); }
+  .nav-toggle-label svg { width: 26px; height: 26px; }
+  .nav-toggle-label .icon-close { display: none; }
+  .nav-toggle:checked ~ .site-header__inner .nav-toggle-label .icon-open { display: none; }
+  .nav-toggle:checked ~ .site-header__inner .nav-toggle-label .icon-close { display: block; }
+  .site-header__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 1rem;
+  }
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 1rem 1rem;
+    border-bottom: 1px solid var(--border-soft);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  }
+  .site-nav a {
+    padding: 0.8rem 0.25rem;
+    border-bottom: 1px solid var(--border-soft) !important;
+    border-radius: 0;
+    font-size: 1rem;
+  }
+  .site-nav a:last-child { border-bottom: none !important; }
+  .site-nav a[aria-current="page"] { color: var(--accent-siu); font-weight: 600; }
+  .nav-toggle:checked ~ .site-header__inner .site-nav { display: flex; }
+  .site-header { position: sticky; }
+}
+
+    @media (max-width: 760px) {
+      .news-item { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+      .news-item__media { max-width: 320px; }
+    }
+    @media (max-width: 520px) {
+      .site-header { padding: 0.9rem 1rem; }
+      main { padding: 1rem; }
+      .page-title { font-size: 1.3rem; }
+      .site-nav a { padding: 0.75rem 0.25rem; font-size: 0.95rem; }
+      .news-item__headline { font-size: 1.04rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+    <div class="site-header__inner">
+    <a class="brand" href="./">ALVI ATAUR KHALIL</a>
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation menu">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="6" y1="6" x2="18" y2="18"/>
+        <line x1="6" y1="18" x2="18" y2="6"/>
+      </svg>
+    </label>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="./">Home</a>
+      <!-- <a href="News.html" aria-current="page">News</a> -->
+      <a href="Publications.html">Grants and Publications</a>
+      <a href="Education-and-Employement.html">Education and Employment</a>
+      <a href="Teaching-and-Services.html">Teaching and Services</a>
+      <a href="files/Academic_CV_Khalil.pdf" target="_blank" rel="noopener">CV</a>
+      <a href="Vacancies.html">Vacancies</a>
+      <a href="https://titans-laboratory.github.io/" target="_blank" rel="noopener">TITANS Lab</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <h1 class="page-title">News</h1>
+  <ul class="year-jump">
+    <li><a href="#y2026">2026</a></li>
+    <li><a href="#y2025">2025</a></li>
+    <li><a href="#y2024">2024</a></li>
+    <li><a href="#y2023">2023</a></li>
+    <li><a href="#y2022">2022</a></li>
+    <li><a href="#y2021">2021</a></li>
+  </ul>
+
+  <h2 class="year-label" id="y2026"><span>2026</span></h2>
+  <section>
+    <article class="news-item">
+      <div class="news-item__media">
+        <img src="images/newspic/ACCESS-logo.png" alt="">
+      </div>
+      <div>
+        <p class="news-item__date">December 2026</p>
+        <p class="news-item__headline">Received <b>NSF ACCESS Explore</b> resource grant as the Principal Investigator (PI) with 200,000 ACCESS research computing credits (Award #<a href="https://allocations.access-ci.org/current-projects?_requestNumber=CIS262928" target="_blank" rel="noopener">CIS262928</a>).</p>
+        <p class="news-item__body">Dr. Khalil has received an <b>NSF ACCESS</b> Explore allocation of <b>200,000 ACCESS Credits</b> as Principal Investigator for the project <b>&ldquo;Post-Quantum Cryptography in Distributed Ledger Technologies: Systematic Cost and Scalability Characterization&rdquo;</b>, running from December 2026 through December 2027. Distributed ledgers rely on ECDSA and BLS signatures that a cryptographically relevant quantum computer would break, yet the NIST post-quantum replacements carry key and signature sizes one to two orders of magnitude larger. In a ledger, that cost is not confined to computation: it lands on storage, bandwidth, and block propagation. The project will systematically characterize those costs and the resulting scalability limits. Allocation <a href="https://allocations.access-ci.org/current-projects?_requestNumber=CIS262928" target="_blank" rel="noopener">#CIS262928</a>.</p>
+      </div>
+    </article>
+    <article class="news-item">
+      <div class="news-item__media">
+        <img src="images/newspic/soywrap.png" alt="">
+      </div>
+      <div>
+        <p class="news-item__date">December 2026</p>
+        <p class="news-item__headline">Received a $15K seed grant from the <b>Illinois Soybean Center</b> as the Principal Investigator (PI) for <i>SoyWrap-AI</i>.</p>
+        <p class="news-item__body">Dr. Khalil has been awarded $15,000 as Principal Investigator by the <b>Illinois Soybean Center</b> under its Research, Education, and Teaching Grant Program for the project <b>&ldquo;SoyWrap-AI: Reliable AI-Guided Design of Water-Resistant, Biodegradable Packaging Films from Soybean Hull Waste&rdquo;</b>, running from January 2027 through December 2027. Illinois is the nation&rsquo;s top soybean producer, yet the hulls removed during processing are sold mostly as low-value livestock feed. SoyWrap-AI turns that waste stream into water-resistant, fully compostable packaging film, guided by a reliable AI design loop that learns from small batches of lab experiments, suggests the next formulations, and attaches a confidence range to every suggestion.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">December 2026</p>
+        <p class="news-item__headline">My Honors seminar proposal on <i>Human and AI Perception</i> was approved and awarded $5K by the <b>Honors Advisory Council</b>.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">December 2026</p>
+        <p class="news-item__headline">Completed <b>Operation Mousetrap</b>, SIU&rsquo;s 10-week faculty entrepreneurship program, and was recognized at the <a href="https://econdev.siu.edu/" target="_blank" rel="noopener">Innovation and Entrepreneurship Showcase</a> at Dunn-Richmond.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">November 2026</p>
+        <p class="news-item__headline">Completed the <b>IEEE ComSoc</b> course &ldquo;Post-Quantum Cryptography Transition for Networks: Deployment Challenges, Compatibility Risks, and Migration Roadmap.&rdquo; (<a href="files/IEEE_ComSoc_PQC_Certificate.pdf" target="_blank" rel="noopener">Certificate</a>)</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">November 2026</p>
+        <p class="news-item__headline">Served as an <b>Evaluator</b> for the <a href="https://www.societyforscience.org/regeneron-sts/" target="_blank" rel="noopener">Regeneron Science Talent Search 2027</a>, reviewing high school seniors&rsquo; research projects and applications as one of roughly 250 PhD-level evaluators nationwide.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">October 2026</p>
+        <p class="news-item__headline">Serving as the <b>Track Chair</b> for Track 4: Network and Communication Security and Privacy at the <a href="https://satcconf.com/" target="_blank" rel="noopener">IEEE SaTC 2027</a>.</p>
+      </div>
+    </article>
+    <article class="news-item">
+      <div class="news-item__media">
+        <img src="images/newspic/IIN_panel.jpeg" alt="">
+      </div>
+      <div>
+        <p class="news-item__date">September 2026</p>
+        <p class="news-item__headline">Selected to lead a panel at the <a href="https://iin.uillinois.edu/conference/" target="_blank" rel="noopener">2026 Illinois Innovation Network Conference</a>.</p>
+        <p class="news-item__body">Following a competitive review of panel proposals by the IIN program committee, the TITANS Lab has been selected to lead a presentation panel titled <b>&ldquo;Trustworthy AI in Practice: Emerging Threats and Privacy-Preserving Solutions for Illinois Healthcare and High-Stakes Systems&rdquo;</b> at the <a href="https://iin.uillinois.edu/conference/" target="_blank" rel="noopener">2026 Illinois Innovation Network Conference</a>, hosted at Southern Illinois University Edwardsville on October 22&ndash;23, 2026. The panel, led by Dr. Khalil with PhD students Abdullahil Kafi and Md Khalid Syfullah, addresses adversarial threats against retrieval-augmented generation systems in clinical, legal, and financial decision support, alongside privacy-preserving split learning frameworks that let smaller healthcare providers participate in medical AI development.</p>
+      </div>
+    </article>
+    <article class="news-item">
+      <div class="news-item__media">
+        <img src="images/newspic/i-corps-logo.jpg" alt="">
+      </div>
+      <div>
+        <p class="news-item__date">August 2026</p>
+        <p class="news-item__headline">Received a $50K award from <b>NSF</b> as the Principal Investigator (PI) for developing and analyzing the potential of <i>Automated AI Reliability Evaluation Tool</i> (Award #<a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2637735" target="_blank" rel="noopener">2637735</a>).</p>
+        <p class="news-item__body">Dr. Khalil received a $50,000 award from the National Science Foundation (NSF) as the Principal Investigator (PI) for the project <b>&ldquo;I-Corps: Translation potential of Automated AI Reliability Evaluation Platform&rdquo;</b> (Award #<a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2637735" target="_blank" rel="noopener">2637735</a>). The funding, running from September 2026 through August 2027, will accelerate the commercialization of our deep-tech innovation in automated AI reliability evaluation.</p>
+      </div>
+    </article>
+    <article class="news-item">
+      <div class="news-item__media">
+        <img src="images/newspic/ieee_cs_logo.png" alt="">
+      </div>
+      <div>
+        <p class="news-item__date">August 2026</p>
+        <p class="news-item__headline">Received a $25K grant from the <b>IEEE Computer Society</b> as the Principal Investigator (PI) for <i>AGORA: An Agentic-AI Open Red-team & Assurance Community Lab</i>.</p>
+        <p class="news-item__body">Dr. Khalil received a $25,000 grant from the <b>IEEE Computer Society Emerging Technology Grants Program</b> as the Principal Investigator (PI) for the project <b>&ldquo;AGORA: An Agentic-AI Open Red-team &amp; Assurance Community Lab&rdquo;</b>. The funding, running from August 2026 through December 2027, will support a hands-on community lab where students and IEEE members build, attack, and harden autonomous AI agents, producing an open-source agent-security testbed and curriculum for an attack surface no existing program teaches.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">August 2026</p>
+        <p class="news-item__headline">Our work on <i>LLM-Split Learning for Heterogeneous Mental Health surveys</i> is accepted at <a href="https://healthcom2026.ieee-healthcom.org/" target="_blank" rel="noopener" class="no-underline">IEEE HealthCom 2026</a>. Congratulations Khalid!</p>
+        <p class="news-item__body">The paper <b>&ldquo;LLM-Based Schema-Aware Split Learning for Privacy-Preserving Mental Distress Prediction Across Heterogeneous Surveys&rdquo;</b> by Md Khalid Syfullah and Dr. Khalil has been accepted at the <a href="https://healthcom2026.ieee-healthcom.org/" target="_blank" rel="noopener">2026 IEEE International Conference on E-Health Networking, Applications and Services</a>. The work proposes a schema-aware split learning framework that uses large language models to enable privacy-preserving mental distress prediction across surveys with heterogeneous structures.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">July 2026</p>
+        <p class="news-item__headline">RAG-Narok is accepted at <a href="https://icmla-conference.org/icmla26/" target="_blank" rel="noopener" class="no-underline">IEEE ICMLA 2026</a>. Congratulations Kafi!</p>
+        <p class="news-item__body">The paper <b>&ldquo;RAG-Narok: Retrieval-Aware Knowledge Corpus Poisoning in RAG with Source-specific Refutation&rdquo;</b> by Abdullahil Kafi and Dr. Khalil has been accepted at <a href="https://icmla-conference.org/icmla26/" target="_blank" rel="noopener">IEEE ICMLA 2026</a>. The work investigates a corpus poisoning attack on retrieval-augmented generation systems and proposes a source-specific refutation defense.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">July 2026</p>
+        <p class="news-item__headline">Serving as TPC Member of the <a href="https://satquml.github.io/" target="_blank" rel="noopener">SaTQuML</a> Workshop at <b>NeurIPS 2026</b>.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">July 2026</p>
+        <p class="news-item__headline">Serving as TPC Member of the AI-Native Networking-Compute Workshop at IEEE <a href="https://ccnc2027.ieee-ccnc.org/" target="_blank" rel="noopener">CCNC 2027</a>.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">June 2026</p>
+        <p class="news-item__headline">USplit-VQA is accepted at <a href="https://www.ieeesmc2026.org/" target="_blank" rel="noopener" class="no-underline">IEEE SMC 2026</a>. Congratulations Khalid!</p>
+        <p class="news-item__body">The paper <b>&ldquo;U-Shaped Split Learning for Visual Question Answering with Contribution-Aware Weighted Aggregation&rdquo;</b> by Md Khalid Syfullah and Dr. Khalil has been accepted at <a href="https://www.ieeesmc2026.org/" target="_blank" rel="noopener">IEEE SMC 2026</a>. The paper introduces a U-shaped split learning architecture for visual question answering with a contribution-aware weighted aggregation scheme.</p>
+      </div>
+    </article>
+    <article class="news-item">
+      <div class="news-item__media">
+        <img src="images/newspic/Nairr.png" alt="">
+      </div>
+      <div>
+        <p class="news-item__date">May 2026</p>
+        <p class="news-item__headline">Received <b>NSF NAIRR Pilot</b> Resource Grant as the Principal Investigator (PI), providing access to 10,000 GPU Hours on NCSA Delta GPU (Award #<a href="https://nairrpilot.org/projects/awarded?_requestNumber=NAIRR260054" target="_blank" rel="noopener">NAIRR260054</a>).</p>
+        <p class="news-item__body">Dr. Khalil received the NSF National Artificial Intelligence Research Resource (NAIRR) Pilot Resource Grant as Principal Investigator for the project <b>&ldquo;SplitMind: Multimodal AI via Split Learning for Privacy-Critical Visual Intelligence&rdquo;</b> (Award #<a href="https://nairrpilot.org/projects/awarded?_requestNumber=NAIRR260054" target="_blank" rel="noopener">NAIRR260054</a>). The award provides 10,000 GPU-hours on the NCSA Delta supercomputer, running from May 2026 through May 2027.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">April 2026</p>
+        <p class="news-item__headline">Serving as TPC Member of IEEE <a href="https://mass-conf.github.io/2026/" target="_blank" rel="noopener">MASS 2026</a>.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">April 2026</p>
+        <p class="news-item__headline">Serving as the Co-Chair of 2 special sessions at ICMLA 2026.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">March 2026</p>
+        <p class="news-item__headline">Our U.S. patent, &ldquo;Federated Deep Reinforcement Learning-Assisted UAV Trajectory Planning Against Hostile Defense System,&rdquo; was granted (<a href="https://patents.google.com/patent/US12566450B2/en" target="_blank" rel="noopener">US 12,566,450 B2</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">March 2026</p>
+        <p class="news-item__headline">Serving as TPC Member of IEEE <a href="https://ictai.computer.org/2026/" target="_blank" rel="noopener">ICTAI 2026</a>.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">March 2026</p>
+        <p class="news-item__headline">Serving as the Co-Chair of a special session at IEEE SMC 2026.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">February 2026</p>
+        <p class="news-item__headline">Selected as IFLIP2 Fellow, part of a NSF IUSE initiative (Award #<a href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=2439762" target="_blank" rel="noopener">2439762</a>), for contributions to STEM education.</p>
+        <p class="news-item__body">Dr. Khalil has been selected as an IFLIP2 (Innovative Flipped Learning Instructional Project) Fellow under the NSF IUSE initiative (Award #<a href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=2439762" target="_blank" rel="noopener">2439762</a>), part of a three-year, multi-institutional STEM education reform cohort under the project <b>&ldquo;Developing STEM Education Reform Leaders through a Multidisciplinary and Cross-Institutional Community of Transformation&rdquo;</b>. The fellowship runs through August 2028.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">January 2026</p>
+        <p class="news-item__headline">PhD students Abdullahil Kafi and Md Khalid Syfullah joined TITANS lab in Spring 2026. Welcome Kafi and Khalid!</p>
+        <p class="news-item__body">TITANS Lab welcomes two new PhD students in Spring 2026: <b>Abdullahil Kafi</b>, joining from Shahjalal University of Science and Technology, whose research focuses on blockchain security vulnerability detection and trustworthy AI; and <b>Md Khalid Syfullah</b>, joining from Khulna University of Engineering and Technology, whose research spans trustworthy AI, natural language processing, and AI-based systems.</p>
+      </div>
+    </article>
+  </section>
+
+  <h2 class="year-label" id="y2025"><span>2025</span></h2>
+  <section>
+    <article class="news-item">
+      <div class="news-item__media">
+        <img src="images/newspic/MSU_talk.jpg" alt="">
+      </div>
+      <div>
+        <p class="news-item__date">November 2025</p>
+        <p class="news-item__headline">Delivered an invited seminar talk on <i>Cybersecurity and Blockchain</i> for the Department of Computer Science Seminar Series at <b>Missouri State University.</b></p>
+        <p class="news-item__body">On November 11, Dr. Khalil delivered an invited research talk at Missouri State University titled <b>The Future of Scalable Blockchains</b>. The talk covered recent work on Layer-2 rollup security, payment channel networks, and directions for the next generation of scalable protocols. The event was hosted by the CS department and drew faculty and graduate students from across the college.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">October 2025</p>
+        <p class="news-item__headline">Our paper, &ldquo;xPoz-Hub: Privacy Infiltration in Payment Channel Hubs through Balance Probing and Transaction Discovery,&rdquo; was accepted for publication in the 2025 Annual Computer Security Applications Conference (<a href="https://www.acsac.org/" target="_blank" rel="noopener">ACSAC 2025</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">August 2025</p>
+        <p class="news-item__headline">Our paper, &ldquo;Query-Based Model Extraction Attack on GCN: A Surrogate Model Technique for Non-Euclidean Data,&rdquo; was accepted for publication in the 2025 AAAI Fall Symposium Series (<a href="https://aaai.org/conference/fall-symposia/fss25/" target="_blank" rel="noopener">AAAI FSS 2025</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">June 2025</p>
+        <p class="news-item__headline">Invited to serve as a member of the Technical Committee for the Special Session on Multi-modal Machine Learning (MAPLE) at <a href="https://www.icmla-conference.org/icmla25/" target="_blank" rel="noopener">ICMLA 2025</a>.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">April 2025</p>
+        <p class="news-item__headline">Our paper, &ldquo;OptiGame: Game-Theoretic Enhancements for Optimistic Rollups through Bayesian Strategies,&rdquo; was accepted for publication in the 21st EAI International Conference on Security and Privacy in Communication Networks (<a href="https://securecomm.eai-conferences.org/2025/" target="_blank" rel="noopener">SecureComm 2025</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">February 2025</p>
+        <p class="news-item__headline">Our paper, &ldquo;RollGuard: Defending RPC Manipulation Attacks in Optimistic Rollups with Graph ML,&rdquo; was accepted for publication in the 26th International Symposium on Quality Electronic Design (<a href="https://www.isqed.org/" target="_blank" rel="noopener">ISQED 2025</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">January 2025</p>
+        <p class="news-item__headline">Invited to serve as a member of the Scientific Program Committee for the 12th IEEE Swiss Conference on Data Science (<a href="https://sds2025.ch/" target="_blank" rel="noopener">SDS 2025</a>), taking place on June 26–27, 2025, in Zürich, Switzerland.</p>
+      </div>
+    </article>
+    <article class="news-item">
+      <div class="news-item__media">
+        <img src="images/newspic/upe_award.jpg" alt="">
+      </div>
+      <div>
+        <p class="news-item__date">January 2025</p>
+        <p class="news-item__headline">Awarded the <a href="https://www.computer.org/volunteering/awards/scholarships/upe-student-award/upe-winners" target="_blank" rel="noopener">Upsilon Pi Epsilon (UPE) Honor Society Scholarship 2024</a> with the IEEE Computing Sciences and the IEEE Computer Society (the largest association of computer professionals), for academic achievement and extracurricular activities related to the discipline of computing.</p>
+        <p class="news-item__body">Dr. Khalil received the <a href="https://www.computer.org/volunteering/awards/scholarships/upe-student-award/upe-winners" target="_blank" rel="noopener">Upsilon Pi Epsilon (UPE) Honor Society Scholarship 2024</a> with the IEEE Computing Sciences and the IEEE Computer Society, for academic achievement and extracurricular activities related to the discipline of computing.</p>
+      </div>
+    </article>
+  </section>
+
+  <h2 class="year-label" id="y2024"><span>2024</span></h2>
+  <section>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">November 2024</p>
+        <p class="news-item__headline">Awarded the Prestigious <a href="https://gradschool.fiu.edu/students/funding/fellowships/dissertation-year-fellowships-dyfs-fellows/" target="_blank" rel="noopener">Dissertation Fellowship</a> from FIU University Graduate School (UGS) for Spring and Summer 2025 semesters.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">October 2024</p>
+        <p class="news-item__headline">Represent FIU at the <a href="https://www.asemfl.org/" target="_blank" rel="noopener">Academy of Science, Engineering, and Medicine of Florida (ASEMFL)</a> at the <a href="https://www.asemfl.org/asemfl-2024-meeting/" target="_blank" rel="noopener">Annual Meeting 2024</a>.</p>
+      </div>
+    </article>
+    <article class="news-item">
+      <div class="news-item__media">
+        <img src="images/newspic/outstanding_student_life.jpg" alt="">
+      </div>
+      <div>
+        <p class="news-item__date">April 2024</p>
+        <p class="news-item__headline">Awarded the &ldquo;Graduate Scholar of the Year 2024&rdquo; by the <a href="https://dasa.fiu.edu/get-involved/outstanding-student-life-awards/" target="_blank" rel="noopener">Outstanding Student Life Awards</a> organized by the Division of Academic &amp; Student Affairs at FIU, for research contributions made in the academic year 2023–24.</p>
+        <p class="news-item__body">Dr. Khalil was awarded the <a href="https://dasa.fiu.edu/get-involved/outstanding-student-life-awards/" target="_blank" rel="noopener">Outstanding Graduate Scholar of the Year 2024</a> by the Outstanding Student Life Awards, organized by the Division of Academic and Student Affairs at FIU, for research contributions made in the academic year 2023&ndash;24.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">March 2024</p>
+        <p class="news-item__headline">Our paper, &ldquo;PAROLE: Profitable Arbitrage in Optimistic Rollup with ERC-721 Token Transactions,&rdquo; was accepted for publication in the 54th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (<a href="https://dsn2024uq.github.io/index.html" target="_blank" rel="noopener">DSN 2024</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">February 2024</p>
+        <p class="news-item__headline">Our paper, &ldquo;Secured UAV Navigation: A Novel Intrusion Detection System Based on PWM Signal Analysis,&rdquo; was accepted for publication in the IEEE Swiss Conference on Data Science (<a href="https://sds2024.ch/" target="_blank" rel="noopener">SDS2024</a>).</p>
+      </div>
+    </article>
+  </section>
+
+  <h2 class="year-label" id="y2023"><span>2023</span></h2>
+  <section>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">November 2023</p>
+        <p class="news-item__headline">Honored with the 2023 &ldquo;<a href="https://ece.fiu.edu/news/newsroom/articles/2023/11-6/news11-6.html" target="_blank" rel="noopener">ECE Ph.D. Publication Incentive Awards</a>&rdquo; by the Department of Electrical and Computer Engineering at FIU, for the research regarding UAV-assisted Energy Harvesting of IoT devices, which resulted in one conference and one journal paper.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">October 2023</p>
+        <p class="news-item__headline">Presented a poster titled &ldquo;SHiP: Securing Hashed Timelock Contracts in Payment Channel Networks&rdquo; at the 2023 IEEE Conference on Communications and Network Security (<a href="https://cns2023.ieee-cns.org/" target="_blank" rel="noopener">CNS 2023</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">October 2023</p>
+        <p class="news-item__headline">Awarded NSF Student Travel Grant for the 2023 IEEE Conference on Communications and Network Security (CNS) (<a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2331646" target="_blank" rel="noopener">Award Abstract #2331646</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">September 2023</p>
+        <p class="news-item__headline">Our paper, &ldquo;Feasibility Analysis for Sybil Attacks in Shard-Based Permissionless Blockchains,&rdquo; was accepted for publication in ACM Journal on Distributed Ledger Technologies (<a href="https://dl.acm.org/journal/dlt" target="_blank" rel="noopener">ACM DLT</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">August 2023</p>
+        <p class="news-item__headline">Our paper, &ldquo;FAKey: Fake Hashed Key Attack on Payment Channel Networks,&rdquo; was accepted for publication in the 2023 IEEE Conference on Communications and Network Security (<a href="https://cns2023.ieee-cns.org/" target="_blank" rel="noopener">CNS 2023</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">June 2023</p>
+        <p class="news-item__headline">Our paper, &ldquo;Adaptive Neuro-Fuzzy Inference System-Based Lightweight Intrusion Detection System for UAVs,&rdquo; was accepted for publication at the 48th IEEE Conference on Local Computer Networks (<a href="https://www.ieeelcn.org/index.html" target="_blank" rel="noopener">LCN 2023</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">April 2023</p>
+        <p class="news-item__headline">Our paper, &ldquo;Deep Learning-based Energy Harvesting with Intelligent Deployment of RIS-assisted UAV-CFmMIMOs,&rdquo; was accepted for publication in Elsevier International Journal of Computer and Telecommunications Networking (<a href="https://www.sciencedirect.com/journal/computer-networks" target="_blank" rel="noopener">Elsevier Computer Networks</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">April 2023</p>
+        <p class="news-item__headline">FIU UGS invited to represent FIU in the Engineering category at the 8th Conference of Florida Graduate Schools (<a href="https://www.grad.miami.edu/about/grad-events-and-calendar/2023-cfgs/index.html" target="_blank" rel="noopener">CFGS 2023</a>). [Statewide Graduate Research Symposium]</p>
+      </div>
+    </article>
+    <article class="news-item">
+      <div class="news-item__media">
+        <img src="images/newspic/UGS_Forum.jpg" alt="">
+      </div>
+      <div>
+        <p class="news-item__date">April 2023</p>
+        <p class="news-item__headline">Awarded Second Place (among 81 posters) in the Engineering category for the poster titled &ldquo;Data driven ANFIS-based IDS for UAV&rdquo; at the FIU GSAW Scholarly Forum 2023.</p>
+        <p class="news-item__body">Dr. Khalil was awarded Second Place, among 81 posters, in the Engineering category for the poster titled <b>&ldquo;Data-driven ANFIS-based IDS for UAV&rdquo;</b> at the FIU GSAW Scholarly Forum 2023.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">January 2023</p>
+        <p class="news-item__headline">Completed and obtained Microsoft: Security, Compliance, and Identity Fundamentals (MS SC-900) Certification. (<a href="https://www.credly.com/badges/e7de8f3b-3a86-47d8-987f-fa326e755648" target="_blank" rel="noopener">Credential</a>)</p>
+      </div>
+    </article>
+  </section>
+
+  <h2 class="year-label" id="y2022"><span>2022</span></h2>
+  <section>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">December 2022</p>
+        <p class="news-item__headline">Completed and obtained Microsoft: Azure Fundamentals (MS AZ-900) Certification. (<a href="https://www.credly.com/badges/ca578241-d3ca-4edf-86c3-76879d7bd244" target="_blank" rel="noopener">Credential</a>)</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">November 2022</p>
+        <p class="news-item__headline">Completed and obtained Microsoft: Azure AI Fundamentals (MS AI-900) Certification. (<a href="https://www.credly.com/badges/a1fc8b02-10a3-4b6e-a542-3615acca84ad/linked_in_profile" target="_blank" rel="noopener">Credential</a>)</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">September 2022</p>
+        <p class="news-item__headline">Our paper, &ldquo;Trajectory Synthesis for a UAV Swarm Based on Resilient Data Collection Objectives,&rdquo; was accepted for publication in IEEE Transactions on Network and Service Management (<a href="https://www.comsoc.org/publications/journals/ieee-tnsm" target="_blank" rel="noopener">IEEE TNSM</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">August 2022</p>
+        <p class="news-item__headline">Our paper, &ldquo;FeD-UP: Federated Deep Reinforcement Learning-based UAV Path Planning against Hostile Defense System,&rdquo; was accepted for publication in the 18th International Conference on Network and Service Management (<a href="http://www.cnsm-conf.org/2022/index.html" target="_blank" rel="noopener">CNSM 2022</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">May 2022</p>
+        <p class="news-item__headline">Our paper, &ldquo;A Literature Review on Blockchain-enabled Security and Operation of Cyber Physical Systems,&rdquo; was accepted for publication in the 16th IEEE International Workshop on Security, Trust, and Privacy for Software Applications (<a href="https://ieeecompsac.computer.org/2022/stpsa-2022/" target="_blank" rel="noopener">STPSA 2022</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">April 2022</p>
+        <p class="news-item__headline">Inducted by the Honor Society of <a href="https://www.phikappaphi.org/" target="_blank" rel="noopener">Phi Kappa Phi</a> by election of the chapter at FIU (<a href="https://pkp.fiu.edu/membership/" target="_blank" rel="noopener">Phi Kappa Phi FIU</a>) for outstanding academic achievements in the academic year 2020–2021.</p>
+      </div>
+    </article>
+  </section>
+
+  <h2 class="year-label" id="y2021"><span>2021</span></h2>
+  <section>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">December 2021</p>
+        <p class="news-item__headline">Successfully completed the Fall 2021 NSF I-Corps cohort (<a href="https://www.midwesticorps.org/" target="_blank" rel="noopener">Midwest Oct–Dec 2021</a>) as Entrepreneurial Lead of team 2426, SHChecker.</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">November 2021</p>
+        <p class="news-item__headline">Our paper, &ldquo;FICBIT: An improved Fractal Image Compression using Bio-Inspired Techniques,&rdquo; was accepted for publication in the 5th IEEE International Conference on Electrical Information and Communication Technology (<a href="https://www.kuet.ac.bd/eict2021/" target="_blank" rel="noopener">EICT 2021</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">August 2021</p>
+        <p class="news-item__headline">Our paper, &ldquo;iAttackGen: Generative Synthesis of False Data Injection Attacks in Cyber-physical Systems,&rdquo; was accepted for publication in the 9th IEEE Conference on Communications and Network Security (<a href="https://cns2021.ieee-cns.org/" target="_blank" rel="noopener">CNS 2021</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">August 2021</p>
+        <p class="news-item__headline">Got accepted to the NSF National I-Corps program, as team SHChecker (serving as the Entrepreneurial Lead). Title: &ldquo;I-Corps: Smart Healthcare System Threat Analyzer&rdquo; (<a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2138301" target="_blank" rel="noopener">Award Abstract #2138301</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">July 2021</p>
+        <p class="news-item__headline">Our paper, &ldquo;BIOCAD: Bio-Inspired Optimization for Classification and Anomaly Detection in Digital Healthcare Systems,&rdquo; was accepted for publication in the IEEE International Conference on Digital Health (<a href="https://conferences.computer.org/icdh/2021/" target="_blank" rel="noopener">ICDH 2021</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">June 2021</p>
+        <p class="news-item__headline">Our paper, &ldquo;CURE: Enabling RF Energy Harvesting using Cell-Free Massive MIMO UAVs Assisted by RIS,&rdquo; was accepted for publication in the IEEE 46th Conference on Local Computer Networks (<a href="https://www.ieeelcn.org/index.html" target="_blank" rel="noopener">LCN 2021</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">May 2021</p>
+        <p class="news-item__headline">Our paper, &ldquo;REPlanner: Efficient UAV Trajectory-Planning using Economic Reinforcement Learning,&rdquo; was accepted for publication in the 7th IEEE International Conference on Smart Computing (<a href="https://www.smart-comp.info/" target="_blank" rel="noopener">SMARTCOMP 2021</a>).</p>
+      </div>
+    </article>
+    <article class="news-item news-item--notext">
+      <div>
+        <p class="news-item__date">April 2021</p>
+        <p class="news-item__headline">Got recommendation from the <a href="https://bayicorps.com/" target="_blank" rel="noopener">Bay Area NSF I-Corps program</a> held virtually at UC Berkeley, as team SHChecker. (Served as the Entrepreneurial Co-Lead)</p>
+      </div>
+    </article>
+  </section>
+  <p><a class="back-top" href="#top">Back to top</a></p>
+</main>
+
+<footer class="site-footer">
+  Alvi Ataur Khalil &nbsp;|&nbsp; Copyright &copy; 2026 &nbsp;|&nbsp; All rights reserved.
+</footer>
+
+</body>
+</html>
